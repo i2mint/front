@@ -446,7 +446,11 @@ def dflt_trans(objs, *, unnamed_format="UnnamedObject{:03d}"):
 
     def trans(obj, name):
         trans_obj = copy(obj)
-        trans_obj.__name__ = next_unnamed() if _is_nameless(name) else name
+        if _is_nameless(name):
+            name = next_unnamed()
+        # Set only if needed: builtins and bound methods don't let their name be set.
+        if getattr(trans_obj, "__name__", None) != name:
+            trans_obj.__name__ = name
         return trans_obj
 
     return list(map(trans, objs, names))
