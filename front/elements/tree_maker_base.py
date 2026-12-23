@@ -97,11 +97,10 @@ class ElementTreeMaker:
         obj_type_spec = spec.get(obj_type)
         if obj_type_spec:
             return obj_type_spec
-        if getattr(obj_type, "mro"):
-            for t in obj_type.mro():
-                type_spec = spec.get(t)
-                if type_spec:
-                    return type_spec
+        for t in obj_type.__mro__:
+            type_spec = spec.get(t)
+            if type_spec:
+                return type_spec
         for k, v in spec.items():
             if isinstance(obj, k):
                 return v

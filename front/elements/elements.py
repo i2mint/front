@@ -9,6 +9,7 @@ mirroring the rendering specification. This module defines the base
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from threading import Timer
+from types import UnionType
 from typing import (
     Any,
     List,
@@ -127,7 +128,8 @@ def mk_input_element_specs(obj, inputs):
     ``DEFAULT_INPUT_KEY`` entry is merged under every type entry. Each parameter's
     spec is looked up by its annotation (or the type of its default), with an
     ``Optional[X]`` annotation or a ``None`` default marking it as ``is_noneable``.
-    Unions of more than one non-None type are not supported.
+    A Union of several non-None types gets the spec of ``Any``: the parameter's own entry
+    in ``inputs`` can name a better element.
 
     >>> def foo(a: int, b='hi', c: float = None):
     ...     pass
@@ -140,9 +142,6 @@ def mk_input_element_specs(obj, inputs):
     {'disabled': False, 'min_value': 0, 'input_key': 'foo_a', 'is_noneable': False}
     >>> specs['c']['is_noneable']
     True
-
-    :raises NotImplementedError: If a parameter is annotated with a Union of several
-        non-None types.
     """
 
     def mk_input_spec(p):
@@ -152,15 +151,13 @@ def mk_input_element_specs(obj, inputs):
         param_type = annot or (type(default) if default != _empty else Any)
         param_origin_type = get_origin(param_type)
         is_noneable = default is None
-        if param_origin_type == Union:
+        if param_origin_type in (Union, UnionType):  # ``Optional[int]``, ``int | None``
             types = list(get_args(param_type))
             none_type = type(None)
             if none_type in types:
                 types.remove(none_type)
                 is_noneable = True
-            if len(types) > 1:
-                raise NotImplementedError("Union type is not supported yet.")
-            param_type = types[0]
+            param_type = types[0] if len(types) == 1 else Any
         else:
             param_type = param_origin_type or param_type
         if param_type not in inputs_spec:
@@ -235,8 +232,16 @@ class FrontContainerBase(FrontElementBase):
         **kwargs: FrontElementSpec,
     ):
         super().__init__(obj=obj, name=name, display=display, tooltip=tooltip)
-        specs = [dict(dict(name=k, obj=obj), **v) for k, v in kwargs.items()]
-        self.children = [mk_element_from_spec(spec) for spec in specs]
+        self.children = self._mk_children(kwargs.items())
+
+    def _mk_children(
+        self, named_specs: Iterable[tuple[str, FrontElementSpec]]
+    ) -> list[FrontElementBase]:
+        """The elements of the ``(name, spec)`` pairs, in order. Names may repeat."""
+        return [
+            mk_element_from_spec({"name": name, "obj": self.obj, **spec})
+            for name, spec in named_specs
+        ]
 
     def _render_children(self):
         for child in self.children:
@@ -398,10 +403,10 @@ class ExecContainerBase(FrontContainerBase):
         element_specs = self._feed_multi_source_kwargs_input_specs(
             mk_input_element_specs(obj, self.inputs)
         )
-        element_specs = dict(element_specs, output=output)
-        super().__init__(
-            obj=obj, name=name, display=display, tooltip=tooltip, **element_specs
-        )
+        super().__init__(obj=obj, name=name, display=display, tooltip=tooltip)
+        # Not as keyword arguments of ``super().__init__``: the parameters of ``obj`` may
+        # have the names of its own arguments (``name``, ``obj``...), or be called "output".
+        self.children = self._mk_children([*element_specs.items(), ("output", output)])
         self.auto_submit = auto_submit
         self.on_submit = on_submit
 
@@ -653,16 +658,27 @@ class SelectorBase(InputBase):
             if get_origin(annot) == Literal:
                 self._options = list(get_args(annot))
         if self._options:
-            self._preselected_index = (
-                self._options.index(self.view_value)
-                if self.view_value in self._options
-                else SELECT_BOX_DFLT_INDEX
-            )
+            self._preselected_index = self._index_of_view_value()
             selected_value = self._options[self._preselected_index]
             if selected_value != self.view_value:
                 self.view_value = selected_value
             if self.on_value_change:
                 self.on_value_change(selected_value)
+
+    def _index_of_view_value(self) -> int:
+        value = self.view_value
+        if value not in self._options and value is not None:
+            value = str(value)  # the default may be 2 where the options are "1" and "2"
+        if value not in self._options:
+            return SELECT_BOX_DFLT_INDEX
+        return self._options.index(value)
+
+    def _get_init_view_value(self):
+        """The value itself, not its text: it is looked up among the options."""
+        value = self.value.get()
+        if value is None or value is ValueNotSet:
+            return self._dflt_view_value
+        return value
 
     @property
     def _dflt_view_value(self):
