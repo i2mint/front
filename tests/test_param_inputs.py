@@ -6,7 +6,7 @@ import math
 from collections.abc import Callable
 from dataclasses import dataclass
 from inspect import Parameter
-from typing import Literal, Optional, Union
+from typing import Any, Literal, Optional, Union, get_args
 
 import pytest
 
@@ -127,12 +127,15 @@ def test_optional_is_the_same_however_it_is_written(annotation):
     assert section() == 3
 
 
-def test_union_of_several_types_with_a_bar_is_refused_as_with_union():
-    def func(x: int | str):
+@pytest.mark.parametrize("annotation", [int | str, Union[int, str], int | str | None])
+def test_union_of_several_types_gets_the_input_of_any(annotation):
+    def func(x: annotation = "a"):
         return x
 
-    with pytest.raises(NotImplementedError):
-        mk_input_element_specs(func, {})
+    inputs = {int: {"min_value": 0}, Any: {"type": "text"}}
+    spec = mk_input_element_specs(func, inputs)["x"]
+    assert spec["type"] == "text" and "min_value" not in spec
+    assert spec["is_noneable"] is (type(None) in get_args(annotation))
 
 
 @pytest.mark.parametrize("annotation", [int | str, Union[int, str]])
@@ -147,8 +150,7 @@ def test_union_of_several_types_is_accepted_when_the_config_names_the_input(anno
 # --------------------------------------------------------------------------- selectors
 
 
-def _rendered_selector(options, default, annotation=Parameter.empty):
-    state = {}
+def _rendered_selector(options, default, annotation=Parameter.empty, **state):
     selector = _Selector(
         obj=Parameter(
             "n",
@@ -163,8 +165,8 @@ def _rendered_selector(options, default, annotation=Parameter.empty):
     return selector(), selector._preselected_index
 
 
-def _rendered_type_and_value(*args):
-    value, index = _rendered_selector(*args)
+def _rendered_type_and_value(*args, **state):
+    value, index = _rendered_selector(*args, **state)
     return type(value), value, index
 
 
@@ -182,7 +184,8 @@ def test_selector_finds_a_default_among_options_given_as_text():
 def test_selector_falls_back_to_the_first_option():
     assert _rendered_type_and_value([1, 2], 7) == (int, 1, 0)
     assert _rendered_type_and_value([1, 2], None) == (int, 1, 0)
-    assert _rendered_type_and_value(["auto", "None"], None) == (str, "auto", 0)
+    in_state = _rendered_type_and_value(["auto", "None"], None, n_view=None)
+    assert in_state == (str, "auto", 0)
 
 
 # ------------------------------------------------------------------------- app objects

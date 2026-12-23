@@ -128,8 +128,8 @@ def mk_input_element_specs(obj, inputs):
     ``DEFAULT_INPUT_KEY`` entry is merged under every type entry. Each parameter's
     spec is looked up by its annotation (or the type of its default), with an
     ``Optional[X]`` annotation or a ``None`` default marking it as ``is_noneable``.
-    Unions of more than one non-None type are not supported, unless the parameter's own
-    entry in ``inputs`` says which element to use.
+    A Union of several non-None types gets the spec of ``Any``: the parameter's own entry
+    in ``inputs`` can name a better element.
 
     >>> def foo(a: int, b='hi', c: float = None):
     ...     pass
@@ -142,9 +142,6 @@ def mk_input_element_specs(obj, inputs):
     {'disabled': False, 'min_value': 0, 'input_key': 'foo_a', 'is_noneable': False}
     >>> specs['c']['is_noneable']
     True
-
-    :raises NotImplementedError: If a parameter is annotated with a Union of several
-        non-None types and ``inputs`` has no element for it.
     """
 
     def mk_input_spec(p):
@@ -160,12 +157,7 @@ def mk_input_element_specs(obj, inputs):
             if none_type in types:
                 types.remove(none_type)
                 is_noneable = True
-            if len(types) == 1:
-                param_type = types[0]
-            elif ELEMENT_KEY in input_spec:  # the config says which input to use
-                param_type = Any
-            else:
-                raise NotImplementedError("Union type is not supported yet.")
+            param_type = types[0] if len(types) == 1 else Any
         else:
             param_type = param_origin_type or param_type
         if param_type not in inputs_spec:
