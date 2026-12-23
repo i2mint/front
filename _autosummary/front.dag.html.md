@@ -216,7 +216,7 @@ Group `(key, value)` pairs into a `{key: [values]}` dict, keeping order.
 {'a': [1, 3], 'b': [2]}
 ```
 
-### front.dag.simple_namer(name, , prefix='', suffix='')
+### front.dag.simple_namer(name, `*`, prefix='', suffix='')
 
 Wrap `name` with a `prefix` and `suffix`; the default store namer uses `suffix='_store'`.
 

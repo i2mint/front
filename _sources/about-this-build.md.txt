@@ -5,19 +5,17 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-22 23:48 UTC** from commit <a href="https://github.com/i2mint/front/commit/31b98667ff64e6bcc88098afdba5577555166434"><code>31b9866</code></a> on branch <code>master</code>, for **front 0.1.115** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 16:35 UTC** from commit <a href="https://github.com/i2mint/front/commit/2ce1c37b71664a4deaf6f195943a2e2589953ff3"><code>2ce1c37</code></a> on branch <code>master</code>, for **front 0.1.116** (from <code>pyproject.toml</code>).
 
-:::{warning}
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.115) is behind the latest release on PyPI (0.1.116): `pip install front` gives newer code than these docs describe.
+:::{note}
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/front/commit/31b98667ff64e6bcc88098afdba5577555166434"><code>31b98667ff64e6bcc88098afdba5577555166434</code></a> |
+| Commit | <a href="https://github.com/i2mint/front/commit/2ce1c37b71664a4deaf6f195943a2e2589953ff3"><code>2ce1c37b71664a4deaf6f195943a2e2589953ff3</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,15 +26,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>i2mint/front</code> |
-| Run | <a href="https://github.com/i2mint/front/actions/runs/45085073868">45085073868</a> |
+| Run | <a href="https://github.com/i2mint/front/actions/runs/51383078974">51383078974</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>31b98667ff64e6bcc88098afdba5577555166434</code> (in the history of the built commit) |
+| Event commit | <code>2ce1c37b71664a4deaf6f195943a2e2589953ff3</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.23 |
+| epythet | 0.2.28 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +53,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/front/0.1.116/">0.1.116</a>, newer than the documented version (0.1.115).
+Latest release: <a href="https://pypi.org/project/front/0.1.116/">0.1.116</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/front && cd front
-git checkout 31b98667ff64e6bcc88098afdba5577555166434
-pip install "epythet==0.2.23"
+git checkout 2ce1c37b71664a4deaf6f195943a2e2589953ff3
+pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

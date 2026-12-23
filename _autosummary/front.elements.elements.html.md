@@ -34,7 +34,7 @@ mirroring the rendering specification. This module defines the base
 | [`TextInputBase`](#front.elements.elements.TextInputBase)([obj, name, display, ...])          | Text input; the view value defaults to the empty string.                                                      |
 | [`TextSectionBase`](#front.elements.elements.TextSectionBase)(content[, kind, obj, name, ...])  | A component displaying text `content` of a given `kind` (e.g. "text", "markdown").                            |
 
-### *class* front.elements.elements.BooleanInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, , tooltip=None)
+### *class* front.elements.elements.BooleanInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, `*`, tooltip=None)
 
 Bases: [`InputBase`](#front.elements.elements.InputBase)
 
@@ -52,7 +52,7 @@ hands the result to the first `OutputBase` child and renders it, then calls
 `on_submit` with the result if given. Concrete subclasses implement `render`
 and `_noneable` (how an optional input is presented).
 
-### *class* front.elements.elements.FileUploaderBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, type=None, accept_multiple_files=False, clear_after_submit=True, , tooltip=None)
+### *class* front.elements.elements.FileUploaderBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, type=None, accept_multiple_files=False, clear_after_submit=True, `*`, tooltip=None)
 
 Bases: [`InputBase`](#front.elements.elements.InputBase)
 
@@ -63,13 +63,13 @@ uploader once its container has successfully submitted, so the next upload start
 from a clean selection instead of the previous one sticking. Set it to False to keep
 the selection (e.g. to resubmit the same files with other parameters).
 
-### *class* front.elements.elements.FloatInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, format=None, min_value=None, max_value=None, step=None, , tooltip=None)
+### *class* front.elements.elements.FloatInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, format=None, min_value=None, max_value=None, step=None, `*`, tooltip=None)
 
 Bases: [`NumberInputBase`](#front.elements.elements.NumberInputBase)
 
 Float input with optional bounds and `step`; values are cast with `float`, defaulting to 0.0.
 
-### *class* front.elements.elements.FrontComponentBase(obj=None, name=None, display=True, , tooltip=None)
+### *class* front.elements.elements.FrontComponentBase(obj=None, name=None, display=True, `*`, tooltip=None)
 
 Bases: [`FrontElementBase`](#front.elements.elements.FrontElementBase)
 
@@ -99,7 +99,7 @@ down. Concrete containers define the layout in `render`.
 ['hello you', 'hello other']
 ```
 
-### *class* front.elements.elements.FrontElementBase(obj=None, name=None, display=True, , tooltip=None)
+### *class* front.elements.elements.FrontElementBase(obj=None, name=None, display=True, `*`, tooltip=None)
 
 Bases: [`ABC`](https://docs.python.org/3/library/abc.html#abc.ABC)
 
@@ -148,7 +148,7 @@ Help text a concrete frontend may show (e.g. streamlit’s `help=`); see `front.
 
 Bases: [`TypedDict`](https://docs.python.org/3/library/typing.html#typing.TypedDict)
 
-### *class* front.elements.elements.InputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, , tooltip=None)
+### *class* front.elements.elements.InputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, `*`, tooltip=None)
 
 Bases: [`FrontComponentBase`](#front.elements.elements.FrontComponentBase)
 
@@ -185,13 +185,13 @@ Store the rendered (widget) value in the bound state and return it.
 * **Type:**
   State key of the widget’s displayed value
 
-### *class* front.elements.elements.IntInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, format=None, min_value=None, max_value=None, , tooltip=None)
+### *class* front.elements.elements.IntInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, format=None, min_value=None, max_value=None, `*`, tooltip=None)
 
 Bases: [`NumberInputBase`](#front.elements.elements.NumberInputBase)
 
 Integer input with optional bounds; values are cast with `int`, defaulting to 0.
 
-### *class* front.elements.elements.KwargsInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, inputs=None, func_sig=None, , tooltip=None)
+### *class* front.elements.elements.KwargsInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, inputs=None, func_sig=None, `*`, tooltip=None)
 
 Bases: [`InputBase`](#front.elements.elements.InputBase)
 
@@ -213,19 +213,19 @@ An input whose value can come from several child input components.
 Extra keyword arguments are child input specs; each child shares this input’s
 `input_key`, `value` and binding settings.
 
-### *class* front.elements.elements.NumberInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, format=None, , tooltip=None)
+### *class* front.elements.elements.NumberInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, format=None, `*`, tooltip=None)
 
 Bases: [`InputBase`](#front.elements.elements.InputBase)
 
 Base of numeric inputs, with an optional display `format`.
 
-### *class* front.elements.elements.OutputBase(obj=None, name=None, display=True, , tooltip=None)
+### *class* front.elements.elements.OutputBase(obj=None, name=None, display=True, `*`, tooltip=None)
 
 Bases: [`FrontComponentBase`](#front.elements.elements.FrontComponentBase)
 
 Base of output components; `output` is set by the executing container before render.
 
-### *class* front.elements.elements.SelectorBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, options=None, , tooltip=None)
+### *class* front.elements.elements.SelectorBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, options=None, `*`, tooltip=None)
 
 Bases: [`InputBase`](#front.elements.elements.InputBase)
 
@@ -239,7 +239,7 @@ literal’s values are the options.
 
 Resolve the options and pre-select the current view value (or the first option).
 
-### *class* front.elements.elements.TextInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, type=None, , tooltip=None)
+### *class* front.elements.elements.TextInputBase(obj=None, name=None, display=True, input_key=None, value=ValueNotSet, on_value_change=None, bound_data_factory=None, is_noneable=False, disabled=False, type=None, `*`, tooltip=None)
 
 Bases: [`InputBase`](#front.elements.elements.InputBase)
 
@@ -279,7 +279,8 @@ Make one input element spec per parameter of `obj`, from a type-keyed `inputs` s
 `DEFAULT_INPUT_KEY` entry is merged under every type entry. Each parameter’s
 spec is looked up by its annotation (or the type of its default), with an
 `Optional[X]` annotation or a `None` default marking it as `is_noneable`.
-Unions of more than one non-None type are not supported.
+A Union of several non-None types gets the spec of `Any`: the parameter’s own entry
+in `inputs` can name a better element.
 
 ```pycon
 >>> def foo(a: int, b='hi', c: float = None):
@@ -294,7 +295,3 @@ Unions of more than one non-None type are not supported.
 >>> specs['c']['is_noneable']
 True
 ```
-
-* **Raises:**
-  [**NotImplementedError**](https://docs.python.org/3/builtins/exceptions.html#NotImplementedError) – If a parameter is annotated with a Union of several
-  non-None types.

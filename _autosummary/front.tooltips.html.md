@@ -83,7 +83,7 @@ has to take it (and forward it) before the config is switched on for it.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### front.tooltips.func_tooltip(func, style='first_line', , n_lines=3, ellipsis='... (+more)')
+### front.tooltips.func_tooltip(func, style='first_line', `*`, n_lines=3, ellipsis='... (+more)')
 
 Tooltip for a function.
 
@@ -95,7 +95,7 @@ Tooltip for a function.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### front.tooltips.param_tooltips(func, , ledger=None, include=None, exclude=(), doc_styles=('numpy', 'google', 'rest'))
+### front.tooltips.param_tooltips(func, `*`, ledger=None, include=None, exclude=(), doc_styles=('numpy', 'google', 'rest'))
 
 Tooltips for the arguments of a function, as a `{param_name: tooltip}` dict.
 

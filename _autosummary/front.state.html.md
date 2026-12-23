@@ -29,7 +29,7 @@ protocols an app’s backing store must satisfy, plus a small hierarchy of
 | [`ForbiddenOverwrite`](#front.state.ForbiddenOverwrite) | Raised when writing a different value to an existing key is not allowed. |
 | [`ForbiddenWrite`](#front.state.ForbiddenWrite)     | Raised when writing to a key is not allowed.                             |
 
-### *class* front.state.BoundVal(key, , value_not_set=ValueNotSet)
+### *class* front.state.BoundVal(key, `*`, value_not_set=ValueNotSet)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

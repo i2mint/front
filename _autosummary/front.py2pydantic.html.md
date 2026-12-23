@@ -50,7 +50,7 @@ Get an ‘opyrator’ function from a python function: one taking a single pydan
 
 The output model is not yet applied: the wrapped function returns what `func` returns.
 
-### front.py2pydantic.func_to_pyd_input_model_cls(func, dflt_type=typing.Any, , name=None, warn_when_changing_names=True)
+### front.py2pydantic.func_to_pyd_input_model_cls(func, dflt_type=typing.Any, `*`, name=None, warn_when_changing_names=True)
 
 Get a pydantic model of the arguments of a python function.
 

@@ -30,7 +30,7 @@ the spec compilation.
 | [`subdict`](#front.util.subdict)(d[, keys])                         | Get a sub-dict of Mapping `d`, with only those keys that are both in `keys` and `d`.           |
 | `unnamed_obj`()                                                                             |                                                                                                |
 
-### front.util.annotate_func_arguments(func, , ignore_existing_annot=False, annot_for_argname=(), annot_for_dflt_type=(), dflt_annot)
+### front.util.annotate_func_arguments(func, `*`, ignore_existing_annot=False, annot_for_argname=(), annot_for_dflt_type=(), dflt_annot)
 
 Add annotations to the arguments of `func`, by argument name or by default-value type.
 
@@ -132,12 +132,13 @@ Default display name: `obj` (or its name) with underscores as spaces, title-case
 'My Func Name'
 ```
 
-### front.util.dflt_trans(objs, , unnamed_format='UnnamedObject{:03d}')
+### front.util.dflt_trans(objs, `*`, unnamed_format='UnnamedObject{:03d}')
 
 Default `obj` transformation: ensure every object has a `__name__`, returning a list.
 
-Objects are passed through `copy.copy`, which returns functions unchanged, so
-a lambda’s `__name__` is set on the lambda itself.
+An object that has a name is returned as it is. The others are passed through
+`copy.copy`, which returns functions unchanged, so a lambda’s `__name__` is set
+on the lambda itself.
 
 A lambda or nameless object is named after its rank among the nameless objects of
 `objs`, so the names are the same each time the same list is built again
