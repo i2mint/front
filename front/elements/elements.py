@@ -128,7 +128,8 @@ def mk_input_element_specs(obj, inputs):
     ``DEFAULT_INPUT_KEY`` entry is merged under every type entry. Each parameter's
     spec is looked up by its annotation (or the type of its default), with an
     ``Optional[X]`` annotation or a ``None`` default marking it as ``is_noneable``.
-    Unions of more than one non-None type are not supported.
+    Unions of more than one non-None type are not supported, unless the parameter's own
+    entry in ``inputs`` says which element to use.
 
     >>> def foo(a: int, b='hi', c: float = None):
     ...     pass
@@ -143,7 +144,7 @@ def mk_input_element_specs(obj, inputs):
     True
 
     :raises NotImplementedError: If a parameter is annotated with a Union of several
-        non-None types.
+        non-None types and ``inputs`` has no element for it.
     """
 
     def mk_input_spec(p):
@@ -159,9 +160,12 @@ def mk_input_element_specs(obj, inputs):
             if none_type in types:
                 types.remove(none_type)
                 is_noneable = True
-            if len(types) > 1:
+            if len(types) == 1:
+                param_type = types[0]
+            elif ELEMENT_KEY in input_spec:  # the config says which input to use
+                param_type = Any
+            else:
                 raise NotImplementedError("Union type is not supported yet.")
-            param_type = types[0]
         else:
             param_type = param_origin_type or param_type
         if param_type not in inputs_spec:
@@ -670,11 +674,12 @@ class SelectorBase(InputBase):
                 self.on_value_change(selected_value)
 
     def _index_of_view_value(self) -> int:
-        # As text too: the default of a parameter may be 2 where the options are "1" and "2".
-        for value in (self.view_value, str(self.view_value)):
-            if value in self._options:
-                return self._options.index(value)
-        return SELECT_BOX_DFLT_INDEX
+        value = self.view_value
+        if value not in self._options and value is not None:
+            value = str(value)  # the default may be 2 where the options are "1" and "2"
+        if value not in self._options:
+            return SELECT_BOX_DFLT_INDEX
+        return self._options.index(value)
 
     def _get_init_view_value(self):
         """The value itself, not its text: it is looked up among the options."""

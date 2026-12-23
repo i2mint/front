@@ -6,7 +6,7 @@ import math
 from collections.abc import Callable
 from dataclasses import dataclass
 from inspect import Parameter
-from typing import Literal, Optional
+from typing import Literal, Optional, Union
 
 import pytest
 
@@ -135,6 +135,15 @@ def test_union_of_several_types_with_a_bar_is_refused_as_with_union():
         mk_input_element_specs(func, {})
 
 
+@pytest.mark.parametrize("annotation", [int | str, Union[int, str]])
+def test_union_of_several_types_is_accepted_when_the_config_names_the_input(annotation):
+    def func(x: annotation = "a"):
+        return x
+
+    section = _section(func, x={ELEMENT_KEY: _Text})
+    assert isinstance(section.children[0], _Text) and section() == "a"
+
+
 # --------------------------------------------------------------------------- selectors
 
 
@@ -173,6 +182,7 @@ def test_selector_finds_a_default_among_options_given_as_text():
 def test_selector_falls_back_to_the_first_option():
     assert _rendered_type_and_value([1, 2], 7) == (int, 1, 0)
     assert _rendered_type_and_value([1, 2], None) == (int, 1, 0)
+    assert _rendered_type_and_value(["auto", "None"], None) == (str, "auto", 0)
 
 
 # ------------------------------------------------------------------------- app objects
@@ -197,6 +207,18 @@ def test_any_callable_can_be_an_app_object(obj):
 
     spec = {ELEMENT_KEY: Root, Callable: {ELEMENT_KEY: _Out}}
     assert ElementTreeMaker().mk_tree([front_obj], spec)() == [obj]
+
+
+def test_a_method_of_the_parent_class_stays_that_method():
+    class Child(_Adder):
+        def add(self, c: int = 3):
+            return "overridden"
+
+        def parent_add(self):
+            return super().add
+
+    (front_obj,) = dflt_trans([Child().parent_add()])
+    assert front_obj(1) == 4
 
 
 def test_an_app_object_gets_the_spec_of_its_type():

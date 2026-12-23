@@ -413,8 +413,9 @@ def dflt_name_trans(obj):
 def dflt_trans(objs, *, unnamed_format="UnnamedObject{:03d}"):
     """Default ``obj`` transformation: ensure every object has a ``__name__``, returning a list.
 
-    Objects are passed through ``copy.copy``, which returns functions unchanged, so
-    a lambda's ``__name__`` is set on the lambda itself.
+    An object that has a name is returned as it is. The others are passed through
+    ``copy.copy``, which returns functions unchanged, so a lambda's ``__name__`` is set
+    on the lambda itself.
 
     A lambda or nameless object is named after its rank among the nameless objects of
     ``objs``, so the names are the same each time the same list is built again
@@ -445,12 +446,14 @@ def dflt_trans(objs, *, unnamed_format="UnnamedObject{:03d}"):
                 return name
 
     def trans(obj, name):
-        trans_obj = copy(obj)
         if _is_nameless(name):
             name = next_unnamed()
-        # Set only if needed: builtins and bound methods don't let their name be set.
-        if getattr(trans_obj, "__name__", None) != name:
-            trans_obj.__name__ = name
+        # An object that has its name is left alone: the name of a builtin or of a bound
+        # method cannot be set, and copying a bound method looks it up again by name.
+        if getattr(obj, "__name__", None) == name:
+            return obj
+        trans_obj = copy(obj)
+        trans_obj.__name__ = name
         return trans_obj
 
     return list(map(trans, objs, names))
